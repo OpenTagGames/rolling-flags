@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" font-family="sans-serif" font-size="14" role="img" aria-label="Rooms on one core and memory a room, TypeScript against Rust">
+<rect width="720" height="396" rx="8" fill="#fff"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#222">Rooms on one core, more is better</text>
+<text x="20" y="76" fill="#222">Rules and physics only</text>
+<rect x="230" y="50" width="165.0" height="18" rx="3" fill="#3178c6"/>
+<text x="401.0" y="64" fill="#222">TypeScript, 800</text>
+<rect x="230" y="72" width="300.0" height="18" rx="3" fill="#c4572a"/>
+<text x="536.0" y="86" fill="#222">Rust, 1,500</text>
+<text x="20" y="134" fill="#222">1 person and 7 bots</text>
+<rect x="230" y="108" width="45.1" height="18" rx="3" fill="#3178c6"/>
+<text x="281.1" y="122" fill="#222">TypeScript, 220</text>
+<rect x="230" y="130" width="86.8" height="18" rx="3" fill="#c4572a"/>
+<text x="322.8" y="144" fill="#222">Rust, 420</text>
+<text x="20" y="196" font-size="16" font-weight="bold" fill="#222">Memory a room, less is better</text>
+<text x="20" y="242" fill="#222">Rules and physics only</text>
+<rect x="230" y="216" width="155.6" height="18" rx="3" fill="#3178c6"/>
+<text x="391.6" y="230" fill="#222">TypeScript, 0.42 MB</text>
+<rect x="230" y="238" width="77.8" height="18" rx="3" fill="#c4572a"/>
+<text x="313.8" y="252" fill="#222">Rust, 0.21 MB</text>
+<text x="20" y="300" fill="#222">8 bots</text>
+<rect x="230" y="274" width="155.6" height="18" rx="3" fill="#3178c6"/>
+<text x="391.6" y="288" fill="#222">TypeScript, 0.42 MB</text>
+<rect x="230" y="296" width="100.0" height="18" rx="3" fill="#c4572a"/>
+<text x="336.0" y="310" fill="#222">Rust, 0.27 MB</text>
+<text x="20" y="358" fill="#222">8 people online</text>
+<rect x="230" y="332" width="300.0" height="18" rx="3" fill="#3178c6"/>
+<text x="536.0" y="346" fill="#222">TypeScript, 0.81 MB</text>
+<rect x="230" y="354" width="122.2" height="18" rx="3" fill="#c4572a"/>
+<text x="358.2" y="368" fill="#222">Rust, 0.33 MB</text>
+</svg>

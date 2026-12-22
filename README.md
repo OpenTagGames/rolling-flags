@@ -11,7 +11,7 @@ A small, complete capture the flag game with rolling balls. Take the other team'
 - Boosts, bombs, spikes, gates and buttons, portals, gravity wells, team tiles, three power-ups, neutral flags, overtime
 - Alone against simple bots, or with friends over a small server
 - Keyboard and touch
-- Opens any map in the PNG and JSON format of the community
+- Opens any map in the PNG and JSON format of the community, or one sent in the address: "Play now" in the [map finder](https://opentaggames.github.io/map-finder/) does that
 
 ## Play with friends
 
@@ -64,7 +64,30 @@ What it does not do: there are no accounts, no chat, no rooms and nothing agains
 
 ## What a room costs
 
-It depends on the computer and on what is in the room: people, bots, or both. `npm run bench` measures yours in about four minutes, in four rows from the bare rules to eight people online. On Linux, allow it more open files first: `ulimit -n 20000`.
+It depends on the computer and on what is in the room: people, bots, or both. `npm run bench` measures yours in about six minutes, in four rows from the bare rules to eight people online. On Linux, allow it more open files first: `ulimit -n 20000`.
+
+## How much faster is the Rust version?
+
+About 1.8 times as many rooms fit on one core with the bare rules, and about 1.9 times with one person and seven bots. A room needs 40 to 65 percent of the memory.
+
+| In the room | Rooms on one core, TypeScript | Rooms on one core, Rust | Memory a room, TypeScript | Memory a room, Rust |
+|---|---|---|---|---|
+| Rules and physics only | 800 | 1,500 | 0.42 MB | 0.21 MB |
+| 8 bots | too uneven | too uneven | 0.42 MB | 0.27 MB |
+| 8 people online | no fair number | no fair number | 0.81 MB | 0.33 MB |
+| 1 person and 7 bots | 220 | 420 | too uneven | too uneven |
+
+![The same numbers as bars](media/speed.svg)
+
+**These are rough numbers.** They are the middle of five runs on one computer, an Apple M5 Pro that was busy with other work, rounded to two digits. Your computer and what is in the room change all of them.
+
+- "Rooms on one core" is how many ran together with a quarter of the core left free.
+- "Too uneven": the runs differed by more than a third, so we print no number. That also goes for the time of a single step. In every row, though, the slowest Rust run had shorter steps than the fastest TypeScript run.
+- "No fair number": the eight people were played by the same computer, which shared its time with the rooms. Measured like that, both versions held about as many rooms, 126 in TypeScript and 121 in Rust. Do not expect the full gain with a room full of people.
+
+We did not measure where the gain comes from. Rust is compiled ahead of time for your processor, and so is its Box2D, which runs as WebAssembly in the TypeScript version. Rust also has no pauses to clean up memory.
+
+Measure it yourself: `npm run bench` in the TypeScript version, `cargo run --release --bin bench` in the Rust version. `bench/results.json` has all five runs, also of what is left out here, and `python3 bench/chart.py` draws the bars.
 
 ## Licence
 

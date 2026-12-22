@@ -1,4 +1,4 @@
-/* What a room costs on this computer: npm run bench. It prints a table and takes about four minutes.
+/* What a room costs on this computer: npm run bench. It prints a table and takes about six minutes.
 
    (a) the rules and the physics alone, 8 balls with keys that were recorded before
    (b) the same with 8 bots that think
@@ -137,7 +137,7 @@ async function measure(which: number) {
       for (let i = 0; i < 100 && opened < count * row.people; i++) await wait(100);
       if (opened < count * row.people) throw new Error(`Only ${opened} of ${count * row.people} people could connect. Allow more open files: ulimit -n 20000`);
     }
-    await steps(rooms, 1); // to warm up
+    await steps(rooms, 2); // to warm up: JavaScript gets faster while it runs
     const result = await steps(rooms, Number(options.seconds));
     const memory = (process.memoryUsage().rss - before) / count / 1e6;
     for (const room of rooms) room.close();
@@ -149,11 +149,14 @@ async function measure(which: number) {
   await run(row, 1); // so that all code is loaded before memory is measured
   const few = await run(row, 40);
   /* the most rooms that leave a quarter of the core free and are not late more than once in a hundred steps */
+  const fits = ({ busy, late }: Run) => busy <= 0.75 && late <= 0.01;
   let good = 0, bad = Infinity, count = Math.max(1, Math.floor((0.6 / few.busy) * 40));
   while (good < MOST && (good === 0 || bad - good > Math.max(1, good * 0.04))) {
     count = Math.min(count, MOST);
-    const { busy, late } = await run(row, count);
-    if (busy <= 0.75 && late <= 0.01) good = count; else bad = count;
+    let last = await run(row, count);
+    if (!fits(last)) last = await run(row, count); // another program may have been in the way: only two misses count
+    const { busy } = last;
+    if (fits(last)) good = count; else bad = count;
     if (bad <= 1) break;
     count = bad === Infinity ? Math.ceil(count * Math.min(1.5, Math.max(1.05, 0.74 / busy))) : good ? Math.round((good + bad) / 2) : Math.floor(bad * 0.7);
   }

@@ -1,0 +1,86 @@
+{
+ "about": "npm run bench and cargo run --release --bin bench, five times in turn on one Apple M5 Pro that was doing other work too, 22 December 2026. step (mean) and slow (one in a hundred is slower) in milliseconds, memory in MB, rooms on one core. uneven: runs differed by more than a third of the middle one, not printed in the README. shared: the people ran on the same computer as the rooms, not printed either.",
+ "rows": [
+  {
+   "name": "Rules and physics only",
+   "step": {
+    "TypeScript": [0.024, 0.025, 0.022, 0.024, 0.024],
+    "Rust": [0.011, 0.017, 0.013, 0.017, 0.01]
+   },
+   "slow": {
+    "TypeScript": [0.066, 0.068, 0.061, 0.065, 0.059],
+    "Rust": [0.027, 0.036, 0.031, 0.036, 0.023]
+   },
+   "rooms": {
+    "TypeScript": [732.0, 835.0, 698.0, 802.0, 875.0],
+    "Rust": [1466.0, 1578.0, 1370.0, 1458.0, 1408.0]
+   },
+   "memory": {
+    "TypeScript": [0.42, 0.42, 0.43, 0.4, 0.45],
+    "Rust": [0.21, 0.21, 0.21, 0.21, 0.21]
+   },
+   "uneven": ["step", "slow"]
+  },
+  {
+   "name": "8 bots",
+   "step": {
+    "TypeScript": [0.045, 0.039, 0.051, 0.048, 0.074],
+    "Rust": [0.015, 0.012, 0.025, 0.012, 0.012]
+   },
+   "slow": {
+    "TypeScript": [0.276, 0.245, 0.329, 0.28, 0.672],
+    "Rust": [0.07, 0.057, 0.127, 0.055, 0.055]
+   },
+   "rooms": {
+    "TypeScript": [305.0, 277.0, 312.0, 303.0, 265.0],
+    "Rust": [1031.0, 1124.0, 1012.0, 1155.0, 779.0]
+   },
+   "memory": {
+    "TypeScript": [0.44, 0.4, 0.42, 0.42, 0.45],
+    "Rust": [0.27, 0.27, 0.27, 0.27, 0.27]
+   },
+   "uneven": ["step", "slow", "rooms"]
+  },
+  {
+   "name": "8 people online",
+   "step": {
+    "TypeScript": [0.109, 0.101, 0.127, 0.123, 0.143],
+    "Rust": [0.041, 0.049, 0.046, 0.082, 0.045]
+   },
+   "slow": {
+    "TypeScript": [0.184, 0.154, 0.194, 0.214, 0.218],
+    "Rust": [0.113, 0.126, 0.125, 0.165, 0.108]
+   },
+   "rooms": {
+    "TypeScript": [128.0, 115.0, 127.0, 126.0, 117.0],
+    "Rust": [109.0, 119.0, 139.0, 128.0, 121.0]
+   },
+   "memory": {
+    "TypeScript": [0.8, 0.84, 0.81, 0.83, 0.81],
+    "Rust": [0.33, 0.33, 0.33, 0.33, 0.33]
+   },
+   "uneven": ["step", "slow"],
+   "shared": ["rooms"]
+  },
+  {
+   "name": "1 person and 7 bots",
+   "step": {
+    "TypeScript": [0.069, 0.073, 0.056, 0.06, 0.058],
+    "Rust": [0.035, 0.02, 0.018, 0.026, 0.019]
+   },
+   "slow": {
+    "TypeScript": [0.288, 0.38, 0.262, 0.344, 0.254],
+    "Rust": [0.121, 0.075, 0.068, 0.095, 0.069]
+   },
+   "rooms": {
+    "TypeScript": [209.0, 212.0, 219.0, 236.0, 251.0],
+    "Rust": [410.0, 437.0, 417.0, 422.0, 495.0]
+   },
+   "memory": {
+    "TypeScript": [0.91, 0.47, 0.45, 0.47, 0.45],
+    "Rust": [0.32, 0.33, 0.32, 0.32, 0.33]
+   },
+   "uneven": ["step", "slow", "memory"]
+  }
+ ]
+}
