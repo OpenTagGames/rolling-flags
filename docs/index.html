@@ -14,7 +14,8 @@
 <p id="message" role="status"></p>
 <button id="open-menu" type="button" hidden>Menu</button>
 <a id="back" hidden>Back to the map finder</a>
-<div id="tools" role="group" aria-label="View and bots" hidden><button id="bots" type="button">Stop the bots</button><button id="out" type="button" aria-label="Zoom out">−</button><button id="in" type="button" aria-label="Zoom in">+</button><button id="whole" type="button" aria-pressed="false">Whole map</button></div>
+<div id="tools" role="group" aria-label="View and bots" hidden><button id="bots" type="button">Bots</button><button id="out" type="button" aria-label="Zoom out">−</button><button id="in" type="button" aria-label="Zoom in">+</button><button id="whole" type="button" aria-pressed="false">Whole map</button></div>
+<div id="crew" role="group" aria-label="Bots on each team" hidden><div class="row"><span id="team1"></span><button id="less1" type="button" aria-label="One bot less">−</button><b id="many1"></b><button id="more1" type="button" aria-label="One bot more">+</button></div><div class="row"><span id="team2"></span><button id="less2" type="button" aria-label="One bot less">−</button><b id="many2"></b><button id="more2" type="button" aria-label="One bot more">+</button></div><button id="none" type="button">Take all away</button><button id="still" type="button">Let them stand still</button></div>
 <button id="action" type="button" hidden>Blast</button>
 <main id="menu">
   <section id="start">
@@ -25,7 +26,7 @@
     <button id="online" class="big" type="button" hidden>Play with everyone on this server</button>
     <div class="row"><button id="next" type="button">Next map</button><button id="random" type="button">Random map</button></div>
     <label class="row">Look <select id="looks"></select></label>
-    <p id="keys">Move with the arrow keys or WASD. Space sets off a blast. N is the next map, R a random one, T the next look, M the sound, B the bots, plus and minus or the mouse wheel zoom, V shows the whole map. On a phone, drag with your thumb.</p>
+    <p id="keys">Move with the arrow keys or WASD. Space sets off a blast. N is the next map, R a random one, T the next look, M the sound, B takes the bots away or brings them back, plus and minus or the mouse wheel zoom, V shows the whole map. On a phone, drag with your thumb.</p>
     <p id="friends">To play with friends, download the project and start its small server: it prints the address for them to open.</p>
     <p id="source"><a href="https://github.com/OpenTagGames/rolling-flags">The source code is on GitHub</a>. This is the TypeScript version. There is <a href="https://opentaggames.github.io/rolling-flags-rs/">the same game in Rust</a>, too.</p>
   </section>

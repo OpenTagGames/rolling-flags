@@ -16,8 +16,9 @@ export class LocalSession implements Session {
   game: Game;
   me = -1;
   botsOn = true;
-  private bots = new Bots();
+  private brain = new Bots();
   private file: MapFile;
+  private wanted?: Record<number, number>;
 
   constructor(file: MapFile, plays: boolean) {
     this.file = file;
@@ -27,11 +28,30 @@ export class LocalSession implements Session {
     const game = new Game(buildMap(this.file), Date.now() >>> 0);
     this.me = plays ? game.add('You').id : -1;
     for (let i = 0; game.balls.size < 8; i++) game.add(BOT_NAMES[i]);
+    if (this.wanted) this.change(game, this.wanted);
     return game;
+  }
+  private botsOf(game: Game, team: number) { return [...game.balls.values()].filter((b) => b.team === team && b.id !== this.me); }
+  private change(game: Game, wanted: Record<number, number>) {
+    for (const team of [1, 2]) {
+      const there = this.botsOf(game, team);
+      for (const ball of there.slice(wanted[team])) game.remove(ball.id);
+      for (let n = there.length; n < wanted[team]; n++) {
+        const names = new Set([...game.balls.values()].map((b) => b.name));
+        game.add(BOT_NAMES.find((name) => !names.has(name)) ?? `Bot ${game.balls.size}`, team);
+      }
+    }
+  }
+  /* how many bots play on each team: { 1: red, 2: blue } */
+  bots() { return { 1: this.botsOf(this.game, 1).length, 2: this.botsOf(this.game, 2).length }; }
+  /* takes bots away or adds new ones, in the middle of a game */
+  setBots(wanted: Record<number, number>) {
+    this.wanted = { ...wanted };
+    this.change(this.game, wanted);
   }
   step(keys: number) {
     const { game } = this;
-    for (const ball of game.balls.values()) ball.keys = ball.id === this.me ? keys : this.botsOn ? this.bots.think(game, ball) : 0;
+    for (const ball of game.balls.values()) ball.keys = ball.id === this.me ? keys : this.botsOn ? this.brain.think(game, ball) : 0;
     game.step();
     const { events } = game;
     if (game.phase === 'over' && game.tick >= game.endsAt) {

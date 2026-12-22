@@ -56,3 +56,6 @@ a, .link { color: #9cc2ff; text-decoration: underline; cursor: pointer; }
 /* zoom and bots, beside the menu button */
 #tools { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 92px; display: flex; gap: 6px; } #tools button { padding: 7px 12px; background: #15181dcc; } #out, #in { min-width: 40px; font-weight: 700; } #tools [aria-pressed=true] { background: #e8ecf2; color: #15181d; }
 @media (max-width: 760px) { #tools { top: auto; right: auto; left: 10px; bottom: max(10px, env(safe-area-inset-bottom)); } }
+#crew { position: fixed; top: 58px; right: 92px; display: grid; gap: 8px; width: 230px; padding: 12px; border-radius: 10px; background: #15181dee; } #crew .row { display: flex; align-items: center; gap: 8px; margin: 0; } #crew .row span { flex: 1; } #crew .row b { width: 22px; text-align: center; } #crew .row button { min-width: 40px; } #crew button:disabled { opacity: .4; }
+#team1 { color: var(--team1); } #team2 { color: var(--team2); }
+@media (max-width: 760px) { #crew { top: auto; right: auto; left: 10px; bottom: 62px; } }

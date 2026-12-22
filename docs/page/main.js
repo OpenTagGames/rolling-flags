@@ -11,7 +11,7 @@ import { play, toggleMute, wakeSound } from './sound.js';
 const TICKS = 60, $ = (id) => document.getElementById(id);
 const canvas = $('field'), menu = $('menu'), hasServer = document.documentElement.dataset.server === 'yes';
 const keys = listen(canvas, $('action'));
-let session, look = plain, wantBots = true;
+let session, look = plain;
 const last = new Map(); // where each ball was a tick ago
 
 // Looks
@@ -36,7 +36,7 @@ async function show(plays) {
   if (entry !== maps.current) return; // another one was chosen in the meantime
   session?.close();
   session = new LocalSession(file, plays);
-  if (plays) session.botsOn = wantBots;
+  if (plays && wantBots) session.setBots(wantBots);
   bots();
   last.clear();
   const about = $('chosen'), from = document.createElement('a');
@@ -116,8 +116,30 @@ function frame(now) {
 
 // The buttons over the field: zoom and bots
 
-const bots = () => { $('bots').textContent = session?.botsOn === false ? 'Start the bots' : 'Stop the bots'; $('bots').hidden = !(session instanceof LocalSession); };
-const switchBots = () => { if (session instanceof LocalSession) { session.botsOn = wantBots = !session.botsOn; say(session.botsOn ? 'Bots play.' : 'Bots stand still.'); bots(); } };
+let wantBots; // how many on each team, kept for the next map
+const MOST = 8; // bots on a team
+function bots() {
+  const alone = session instanceof LocalSession && session.me >= 0;
+  $('bots').hidden = !alone;
+  if (!alone) return void ($('crew').hidden = true);
+  const now = session.bots(), all = now[1] + now[2];
+  $('bots').textContent = all ? `Bots: ${now[1]} and ${now[2]}` : 'No bots';
+  for (const team of [1, 2]) {
+    $(`team${team}`).textContent = look.teams[team];
+    $(`many${team}`).textContent = now[team];
+    $(`less${team}`).disabled = !now[team];
+    $(`more${team}`).disabled = now[team] >= MOST;
+  }
+  $('none').textContent = all ? 'Take all away' : 'Bring them back';
+  $('still').textContent = session.botsOn ? 'Let them stand still' : 'Let them play';
+}
+function setBots(wanted) { session.setBots((wantBots = wanted)); bots(); }
+const add = (team, by) => { const now = session.bots(); now[team] = Math.min(MOST, Math.max(0, now[team] + by)); setBots(now); };
+const switchBots = () => { if (!(session instanceof LocalSession) || session.me < 0) return; const now = session.bots(); setBots(now[1] + now[2] ? { 1: 0, 2: 0 } : { 1: 3, 2: 4 }); say(now[1] + now[2] ? 'The bots are gone.' : 'The bots are back.'); };
+for (const team of [1, 2]) { $(`less${team}`).onclick = () => add(team, -1); $(`more${team}`).onclick = () => add(team, 1); }
+$('none').onclick = switchBots;
+$('still').onclick = () => { session.botsOn = !session.botsOn; bots(); };
+$('crew').addEventListener('click', () => document.activeElement?.blur()); // the keys belong to the ball
 function zoom(by) {
   camera.whole = by === 0 && !camera.whole;
   if (by) camera.zoom = Math.min(2, Math.max(0.3, camera.zoom * by));
@@ -125,7 +147,7 @@ function zoom(by) {
   try { localStorage.setItem('zoom', camera.zoom); } catch { /* the browser keeps nothing */ }
 }
 try { camera.zoom = Math.min(2, Math.max(0.3, +localStorage.getItem('zoom') || 1)); } catch { /* the browser keeps nothing */ }
-for (const [id, press] of [['bots', switchBots], ['out', () => zoom(1 / 1.2)], ['in', () => zoom(1.2)], ['whole', () => zoom(0)]]) $(id).onclick = (e) => { press(); e.currentTarget.blur(); };
+for (const [id, press] of [['bots', () => ($('crew').hidden = !$('crew').hidden)], ['out', () => zoom(1 / 1.2)], ['in', () => zoom(1.2)], ['whole', () => zoom(0)]]) $(id).onclick = (e) => { press(); e.currentTarget.blur(); };
 let turned = 0;
 canvas.addEventListener('wheel', (e) => {
   if (!menu.hidden) return;
