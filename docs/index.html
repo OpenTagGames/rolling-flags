@@ -13,10 +13,11 @@
 <header id="hud"><b class="team1" id="score1">0</b><span id="clock">6:00</span><b class="team2" id="score2">0</b></header>
 <p id="message" role="status"></p>
 <button id="open-menu" type="button" hidden>Menu</button>
+<a id="back" hidden>Back to the map finder</a>
 <button id="action" type="button" hidden>Blast</button>
 <main id="menu">
   <section id="start">
-    <h1>Rolling flags</h1>
+    <div class="title"><h1>Rolling flags</h1><a class="code" href="https://github.com/OpenTagGames/rolling-flags" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg><span>Code on GitHub</span></a></div>
     <p>Take the other team's flag and bring it to your own. A yellow flag belongs to nobody: bring it to your end zone. Who carries a flag pops when an opponent touches it.</p>
     <p id="chosen"></p>
     <button id="play" class="big" type="button">Play against bots</button>
@@ -35,6 +36,7 @@
     <form id="by-number" hidden><label>Or its number on the <a href="https://fortunatemaps.herokuapp.com">community's map site</a> <input id="number" inputmode="numeric" pattern="[0-9]{1,8}" required></label> <button type="submit">Open</button></form>
     <p id="no-number">The <a href="https://fortunatemaps.herokuapp.com">community's map site</a> has thousands more. Save both files of a map there.</p>
   </section>
+  <footer id="pages"><a href="https://opentaggames.github.io/map-finder/">Map finder</a> <a href="https://classic-map-editor.pages.dev">Map editor</a> <a href="https://opentaggames.github.io/flag-texture-packs/">Texture packs</a> <a aria-current="page">Rolling flags in TypeScript</a> <a href="https://opentaggames.github.io/rolling-flags-rs/">Rolling flags in Rust</a> <a href="https://github.com/OpenTagGames">Code on GitHub</a></footer>
 </main>
 <script type="module" src="page/main.js"></script>
 </body>

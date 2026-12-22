@@ -1,5 +1,6 @@
 /* The page: the menu, the text over the field, and the loop that runs and draws the game. The game itself is in engine.js. */
 import { load, readMap, LocalSession, OnlineSession } from '../engine.js';
+import { mapInAddress } from './link.js';
 import { MapList, bytes } from './maps.js';
 import { PACKS, loadPack } from './packs.js';
 import { plain } from './plain.js';
@@ -167,5 +168,18 @@ await load();
 let worn = null;
 try { worn = localStorage.getItem('look'); } catch { /* the browser keeps nothing */ }
 await Promise.all([wear(looks.some(([id]) => id === worn) ? worn : looks[0][0]), maps.load()]);
-await show(false);
+/* a map in the address starts at once, against bots */
+async function follow() {
+  const found = await mapInAddress().catch(() => { say('The map in this address could not be read.'); return null; });
+  $('back').hidden = !found;
+  if (!found) return show(false);
+  $('back').href = found.back;
+  maps.add(found.map);
+  await show(true);
+  begin();
+  say(`${maps.current.name} by ${maps.current.maker}`);
+}
+const start = () => follow().catch(async (error) => { complain(error); showMenu(true); maps.step(1); await show(false); });
+addEventListener('hashchange', start);
+await start();
 requestAnimationFrame(frame);
