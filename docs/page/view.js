@@ -8,14 +8,18 @@ let ground, corner;
 
 const once = (kept, key, make) => (kept && kept.key.every((k, i) => k === key[i]) ? kept : { key, value: make() });
 
+/* how close the camera is: 1 is the classic view, less shows more; whole shows all of the map */
+export const camera = { zoom: 1, whole: false };
+
 export function draw(canvas, look, game, me, placeOf) {
   const c = canvas.getContext('2d'), dots = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight, { map } = game;
   if (canvas.width !== Math.round(w * dots) || canvas.height !== Math.round(h * dots)) [canvas.width, canvas.height] = [Math.round(w * dots), Math.round(h * dots)];
   /* who plays has the camera on the own ball. Who only watches sees the whole map. */
-  const wanted = me ? Math.sqrt((w * h) / TILES_SHOWN) : Math.min(w / map.width, (h - TOP) / map.height, 48);
+  const near = me && !camera.whole;
+  const wanted = near ? Math.sqrt((w * h) / TILES_SHOWN) * camera.zoom : Math.min(w / map.width, (h - TOP) / map.height, 48);
   /* whole pixels for a tile and for the place of the map: then the ground is only copied, which every computer does fast */
-  const size = Math.max(4, me ? Math.round(wanted * dots) : Math.floor(wanted * dots)), tile = size / dots;
-  const middle = me ? placeOf(me) : { x: map.width / 2, y: map.height / 2 - TOP / 2 / tile };
+  const size = Math.max(4, near ? Math.round(wanted * dots) : Math.floor(wanted * dots)), tile = size / dots;
+  const middle = near ? placeOf(me) : { x: map.width / 2, y: map.height / 2 - TOP / 2 / tile };
   const left = Math.round((w / 2 - middle.x * tile) * dots), top = Math.round((h / 2 - middle.y * tile) * dots), right = left + map.width * size, bottom = top + map.height * size;
   ground = once(ground, [map, look, size], () => ({ map: inSize(look.ground(map, size), map, size), outside: look.outside(c, size) }));
   c.setTransform(1, 0, 0, 1, left, top);
@@ -34,7 +38,7 @@ export function draw(canvas, look, game, me, placeOf) {
     look.piece(c, p, there, p.kind === 'power' ? game.offers[i] : game.gates[i]);
   });
   for (const ball of game.balls.values()) if (ball.alive) drawBall(c, look, game, ball, placeOf(ball), ball === me);
-  if (me) drawCorner(c, look, game, me, w, h, dots);
+  if (near) drawCorner(c, look, game, me, w, h, dots);
 }
 
 /* the ground in just the size in which it is shown. Phones refuse pictures of more than 16 million pixels: then it stays as it is. */

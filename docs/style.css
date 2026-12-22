@@ -52,3 +52,7 @@ a, .link { color: #9cc2ff; text-decoration: underline; cursor: pointer; }
   #back { top: 60px; padding: 4px 10px; font-size: 14px; }
   #message { top: 100px; }
 }
+
+/* zoom and bots, beside the menu button */
+#tools { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 92px; display: flex; gap: 6px; } #tools button { padding: 7px 12px; background: #15181dcc; } #out, #in { min-width: 40px; font-weight: 700; } #tools [aria-pressed=true] { background: #e8ecf2; color: #15181d; }
+@media (max-width: 760px) { #tools { top: auto; right: auto; left: 10px; bottom: max(10px, env(safe-area-inset-bottom)); } }

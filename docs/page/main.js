@@ -4,14 +4,14 @@ import { mapInAddress } from './link.js';
 import { MapList, bytes } from './maps.js';
 import { PACKS, loadPack } from './packs.js';
 import { plain } from './plain.js';
-import { draw } from './view.js';
+import { camera, draw } from './view.js';
 import { listen } from './input.js';
 import { play, toggleMute, wakeSound } from './sound.js';
 
 const TICKS = 60, $ = (id) => document.getElementById(id);
 const canvas = $('field'), menu = $('menu'), hasServer = document.documentElement.dataset.server === 'yes';
 const keys = listen(canvas, $('action'));
-let session, look = plain;
+let session, look = plain, wantBots = true;
 const last = new Map(); // where each ball was a tick ago
 
 // Looks
@@ -36,6 +36,8 @@ async function show(plays) {
   if (entry !== maps.current) return; // another one was chosen in the meantime
   session?.close();
   session = new LocalSession(file, plays);
+  if (plays) session.botsOn = wantBots;
+  bots();
   last.clear();
   const about = $('chosen'), from = document.createElement('a');
   about.textContent = `${entry.name} by ${entry.maker}, ${entry.kind}. `;
@@ -112,11 +114,32 @@ function frame(now) {
   if (now > clearAt) write('message', '');
 }
 
+// The buttons over the field: zoom and bots
+
+const bots = () => { $('bots').textContent = session?.botsOn === false ? 'Start the bots' : 'Stop the bots'; $('bots').hidden = !(session instanceof LocalSession); };
+const switchBots = () => { if (session instanceof LocalSession) { session.botsOn = wantBots = !session.botsOn; say(session.botsOn ? 'Bots play.' : 'Bots stand still.'); bots(); } };
+function zoom(by) {
+  camera.whole = by === 0 && !camera.whole;
+  if (by) camera.zoom = Math.min(2, Math.max(0.3, camera.zoom * by));
+  $('whole').setAttribute('aria-pressed', String(camera.whole));
+  try { localStorage.setItem('zoom', camera.zoom); } catch { /* the browser keeps nothing */ }
+}
+try { camera.zoom = Math.min(2, Math.max(0.3, +localStorage.getItem('zoom') || 1)); } catch { /* the browser keeps nothing */ }
+for (const [id, press] of [['bots', switchBots], ['out', () => zoom(1 / 1.2)], ['in', () => zoom(1.2)], ['whole', () => zoom(0)]]) $(id).onclick = (e) => { press(); e.currentTarget.blur(); };
+let turned = 0;
+canvas.addEventListener('wheel', (e) => {
+  if (!menu.hidden) return;
+  e.preventDefault();
+  turned += e.deltaY;
+  if (Math.abs(turned) >= 40) { zoom(turned > 0 ? 1 / 1.1 : 1.1); turned = 0; }
+}, { passive: false });
+
 // The menu
 
 function showMenu(open) {
   menu.hidden = !open;
-  $('open-menu').hidden = open;
+  $('open-menu').hidden = $('tools').hidden = open;
+  bots();
 }
 function begin() {
   wakeSound();
@@ -159,7 +182,10 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyN' && alone) change(() => maps.step(1));
   if (e.code === 'KeyR' && alone) change(() => maps.random());
   if (e.code === 'KeyM') say(toggleMute() ? 'Sound is off.' : 'Sound is on.');
-  if (e.code === 'KeyB' && alone) say((session.botsOn = !session.botsOn) ? 'Bots play.' : 'Bots stand still.');
+  if (e.code === 'KeyB') switchBots();
+  if (e.key === '-' || e.key === '_') zoom(1 / 1.2);
+  if (e.key === '+' || e.key === '=') zoom(1.2);
+  if (e.code === 'KeyV') zoom(0);
 });
 
 $('online').hidden = $('by-number').hidden = !hasServer;
