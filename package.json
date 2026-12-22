@@ -1,0 +1,18 @@
+{
+  "name": "rolling-flags",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capture the flag with rolling balls: TypeScript, and Box2D v3 as WebAssembly.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "build": "node build.mjs",
+    "check": "tsc",
+    "test": "node --test test/*.test.ts",
+    "bench": "node --expose-gc bench/bench.ts"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "@types/ws": "^8.5.0", "esbuild": "^0.25.0", "typescript": "^5.8.0" }
+}

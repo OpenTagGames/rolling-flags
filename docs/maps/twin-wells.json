@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Twin Wells",
+    "author": "Rolling flags",
+    "gameMode": "normal"
+  },
+  "switches": {
+    "28,4": {
+      "toggle": [
+        {
+          "pos": {
+            "x": 31,
+            "y": 7
+          }
+        },
+        {
+          "pos": {
+            "x": 31,
+            "y": 8
+          }
+        },
+        {
+          "pos": {
+            "x": 31,
+            "y": 9
+          }
+        },
+        {
+          "pos": {
+            "x": 31,
+            "y": 10
+          }
+        },
+        {
+          "pos": {
+            "x": 31,
+            "y": 11
+          }
+        },
+        {
+          "pos": {
+            "x": 31,
+            "y": 12
+          }
+        },
+        {
+          "pos": {
+            "x": 31,
+            "y": 13
+          }
+        }
+      ]
+    },
+    "11,17": {
+      "toggle": [
+        {
+          "pos": {
+            "x": 8,
+            "y": 8
+          }
+        },
+        {
+          "pos": {
+            "x": 8,
+            "y": 9
+          }
+        },
+        {
+          "pos": {
+            "x": 8,
+            "y": 10
+          }
+        },
+        {
+          "pos": {
+            "x": 8,
+            "y": 11
+          }
+        },
+        {
+          "pos": {
+            "x": 8,
+            "y": 12
+          }
+        },
+        {
+          "pos": {
+            "x": 8,
+            "y": 13
+          }
+        },
+        {
+          "pos": {
+            "x": 8,
+            "y": 14
+          }
+        }
+      ]
+    }
+  },
+  "fields": {
+    "31,7": {
+      "defaultState": "off"
+    },
+    "8,8": {
+      "defaultState": "off"
+    },
+    "31,8": {
+      "defaultState": "off"
+    },
+    "8,9": {
+      "defaultState": "off"
+    },
+    "31,9": {
+      "defaultState": "off"
+    },
+    "8,10": {
+      "defaultState": "off"
+    },
+    "31,10": {
+      "defaultState": "off"
+    },
+    "8,11": {
+      "defaultState": "off"
+    },
+    "31,11": {
+      "defaultState": "off"
+    },
+    "8,12": {
+      "defaultState": "off"
+    },
+    "31,12": {
+      "defaultState": "off"
+    },
+    "8,13": {
+      "defaultState": "off"
+    },
+    "31,13": {
+      "defaultState": "off"
+    },
+    "8,14": {
+      "defaultState": "off"
+    }
+  },
+  "portals": {
+    "9,19": {
+      "destination": {
+        "x": 30,
+        "y": 2
+      },
+      "cooldown": 3000
+    },
+    "30,2": {
+      "destination": {
+        "x": 9,
+        "y": 19
+      },
+      "cooldown": 3000
+    }
+  }
+}

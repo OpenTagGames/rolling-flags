@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-server="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rolling flags</title>
+<meta name="description" content="Capture the flag with rolling balls, in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><circle cx='4' cy='4' r='4' fill='%23ff8c42'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="field"></canvas>
+<header id="hud"><b class="team1" id="score1">0</b><span id="clock">6:00</span><b class="team2" id="score2">0</b></header>
+<p id="message" role="status"></p>
+<button id="open-menu" type="button" hidden>Menu</button>
+<button id="action" type="button" hidden>Blast</button>
+<main id="menu">
+  <section id="start">
+    <h1>Rolling flags</h1>
+    <p>Take the other team's flag and bring it to your own. A yellow flag belongs to nobody: bring it to your end zone. Who carries a flag pops when an opponent touches it.</p>
+    <p id="chosen"></p>
+    <button id="play" class="big" type="button">Play against bots</button>
+    <button id="online" class="big" type="button" hidden>Play with everyone on this server</button>
+    <div class="row"><button id="next" type="button">Next map</button><button id="random" type="button">Random map</button></div>
+    <label class="row">Look <select id="looks"></select></label>
+    <p id="keys">Move with the arrow keys or WASD. Space sets off a blast. N is the next map, R a random one, T the next look, M the sound, B the bots. On a phone, drag with your thumb.</p>
+    <p id="friends">To play with friends, download the project and start its small server: it prints the address for them to open.</p>
+    <p id="source"><a href="https://github.com/OpenTagGames/rolling-flags">The source code is on GitHub</a>. This is the TypeScript version. There is <a href="https://opentaggames.github.io/rolling-flags-rs/">the same game in Rust</a>, too.</p>
+  </section>
+  <section id="choose">
+    <div class="row"><input id="search" type="search" placeholder="Find a map or a maker" aria-label="Find a map or a maker">
+      <select id="kind" aria-label="Kind of map"><option value="">All maps</option><option>two flags</option><option>neutral flag</option></select></div>
+    <div id="maps"></div>
+    <p>Or drop a map's PNG and JSON file here, or <label class="link">choose the two files<input id="files" type="file" accept=".png,.json" multiple></label>.</p>
+    <form id="by-number" hidden><label>Or its number on the <a href="https://fortunatemaps.herokuapp.com">community's map site</a> <input id="number" inputmode="numeric" pattern="[0-9]{1,8}" required></label> <button type="submit">Open</button></form>
+    <p id="no-number">The <a href="https://fortunatemaps.herokuapp.com">community's map site</a> has thousands more. Save both files of a map there.</p>
+  </section>
+</main>
+<script type="module" src="page/main.js"></script>
+</body>
+</html>
